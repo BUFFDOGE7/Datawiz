@@ -3,47 +3,131 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Class activity</title>
+    <meta name="theme-color" content="#0b1020">
+    <title>Class activity | Data dashboard</title>
     <link rel="stylesheet" href="./style.css">
   </head>
   <body>
-    <h1>Class activity</h1>
-    <section aria-labelledby="reflection-title">
-      <h2 id="reflection-title">AI use and project reflection</h2>
-      <p>AI was used in the project with coding, understanding the assignment, fixing bugs, visuals and with making text since im not the best writer especially for this type of project, im not a proffesional. AI helped me understand how to code this with also help from internet sources like reddit, stack overflow and so on. The entire project wasnt done by AI but instead was a tool to speed up the creation and my understanding of coding in general and data analysis. The part where AI helped the most was in making the javascript code because when I first made a semi working version of the site it was mostly HTML and data that didnt update on its own. The other big thing AI helped with was at the end when it made the code just look better by organizing it and cleaning up any left over code that didnt serve a purpose anymore, also it made a few fixes and optimizations to make it run better, all with my oversight of course. This project in general was not one I was familiar nor very experienced with. Ive always liked my spreadsheets and games with heavy data involoved but trying to code it into a working site was a first for me but in the end I got it working. PS: I know this is too long and probaly contains spelling mistakes or just is not in any comfortable reading order but thats why I mentioned im not a writer, sorry. </p>
-    </section>
-    <section aria-labelledby="project-title">
-      <h2 id="project-title">Project overview</h2>
-      <p>This project compares daily step counts and screen-time records from the class workbook using individual charts and class summaries.</p>
-      <h3>Research question 1</h3>
-      <p>On which date was the gap between participants’ highest and lowest step counts widest?</p>
-      <p id="research-answer" aria-live="polite">Loading the finding…</p>
-      <p>Only numeric step counts are included. The number of participants with a recorded count can vary by date; this comparison does not explain why the gap occurred.</p>
-      <div class="research-chart research-chart--gap">
-        <canvas id="research-gap" aria-label="Daily gap between the highest and lowest participant step counts" role="img"></canvas>
-      </div>
-      <h3>Research question 2</h3>
-      <p>How often did each participant record more steps than the class median on days when they reported a count?</p>
-      <p id="above-median-answer" aria-live="polite">Loading the finding…</p>
-      <p>Each bar counts the dates on which a participant’s steps were above the median for that date. Only numeric step counts are included.</p>
-      <div class="research-chart research-chart--participants">
-        <canvas id="above-median" aria-label="Number of days each participant was above the daily class median in steps" role="img"></canvas>
-      </div>
-    </section>
-    <a href="/api/data">View full JSON</a>
-    <h2>Daily steps</h2>
-    <canvas id="steps" aria-label="Daily steps" role="img"></canvas>
-    <h2>Daily screen time</h2>
-    <canvas id="minutes" aria-label="Daily screen time" role="img"></canvas>
-    <h2>Steps by participant</h2>
-    <canvas id="all-steps" aria-label="Steps by participant" role="img"></canvas>
-    <h2>Screen time by participant</h2>
-    <canvas id="all-minutes" aria-label="Screen minutes by participant" role="img"></canvas>
-    <h2>Total class steps per day</h2>
-    <canvas id="total" aria-label="Total class steps by date" role="img"></canvas>
-    <h2>Mean steps per participant per day</h2>
-    <canvas id="mean" aria-label="Mean steps per participant by date" role="img"></canvas>
-    <p id="error" role="alert"></p>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Class activity home">
+          <span class="brand-mark" aria-hidden="true">↗</span>
+          <span>CLASS DATA <span class="brand-divider">/</span> ACTIVITY</span>
+        </a>
+        <div class="top-actions">
+          <a class="text-link" href="/api/data">View data <span aria-hidden="true">↗</span></a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="hero" id="top" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> CLASS ACTIVITY DASHBOARD</p>
+          <h1 id="page-title">Movement &amp;<br><span>screen time</span></h1>
+          <p class="hero-description">A look at daily steps and screen-time patterns across our class, using the readings recorded in the shared workbook.</p>
+          <div class="hero-links">
+            <a href="#research">Explore the research <span aria-hidden="true">↓</span></a>
+            <a href="#class-charts">Browse all charts <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-stat"><span>DAILY READINGS</span><strong>Steps <i>×</i> Screen</strong><small>One class · shared dates</small></div>
+          <span class="hero-spark spark-one">✳</span>
+          <span class="hero-spark spark-two">✦</span>
+        </div>
+      </section>
+
+      <section class="intro-grid" aria-label="Project information">
+        <article class="panel project-panel">
+          <p class="eyebrow">THE PROJECT</p>
+          <h2>Small habits,<br>visible patterns.</h2>
+          <p>This project turns our class spreadsheet into an interactive set of charts. Compare individual readings, see how the class changes over time, and explore two questions using the recorded step counts.</p>
+          <div class="tag-row"><span class="tag">Daily steps</span><span class="tag">Screen time</span><span class="tag">Class comparisons</span></div>
+        </article>
+        <details class="panel reflection-panel">
+          <summary>
+            <span><span class="eyebrow">PROCESS NOTES</span><strong>AI use &amp; reflection</strong></span>
+            <span class="details-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="reflection-copy">
+            <p>AI was used in the project with coding, understanding the assignment, fixing bugs, visuals and with making text since im not the best writer especially for this type of project, im not a proffesional. AI helped me understand how to code this with also help from internet sources like reddit, stack overflow and so on. The entire project wasnt done by AI but instead was a tool to speed up the creation and my understanding of coding in general and data analysis. The part where AI helped the most was in making the javascript code because when I first made a semi working version of the site it was mostly HTML and data that didnt update on its own. The other big thing AI helped with was at the end when it made the code just look better by organizing it and cleaning up any left over code that didnt serve a purpose anymore, also it made a few fixes and optimizations to make it run better, all with my oversight of course. This project in general was not one I was familiar nor very experienced with. Ive always liked my spreadsheets and games with heavy data involoved but trying to code it into a working site was a first for me but in the end I got it working. PS: I know this is too long and probaly contains spelling mistakes or just is not in any comfortable reading order but thats why I mentioned im not a writer, sorry.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="section-block" id="research" aria-labelledby="research-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">LOOKING CLOSER</p><h2 id="research-title">Research questions</h2></div>
+          <p>Two ways to explore how step counts differ across dates and people.</p>
+        </div>
+        <div class="research-grid">
+          <article class="panel question-card">
+            <div class="question-heading"><span class="question-number">01</span><div><p class="eyebrow">DAY TO DAY</p><h3>When was the step-count gap widest?</h3></div></div>
+            <p class="question-text">On which date was the gap between participants’ highest and lowest step counts widest?</p>
+            <p class="finding" id="research-answer" aria-live="polite">Loading the finding…</p>
+            <p class="chart-note">Numeric readings only. The number of participants reporting can vary by date; the chart does not explain why a gap occurred.</p>
+            <div class="research-chart research-chart--gap"><canvas id="research-gap" aria-label="Daily gap between the highest and lowest participant step counts" role="img"></canvas></div>
+          </article>
+          <article class="panel question-card question-card--wide">
+            <div class="question-heading"><span class="question-number question-number--teal">02</span><div><p class="eyebrow">PERSON TO PERSON</p><h3>Who was above the daily class median most often?</h3></div></div>
+            <p class="question-text">How often did each participant record more steps than the class median on days when they reported a count?</p>
+            <p class="finding" id="above-median-answer" aria-live="polite">Loading the finding…</p>
+            <p class="chart-note">Each bar counts reported dates above that date’s median. Only numeric step counts are included.</p>
+            <div class="research-chart research-chart--participants"><canvas id="above-median" aria-label="Number of days each participant was above the daily class median in steps" role="img"></canvas></div>
+          </article>
+        </div>
+        <p class="caution-note"><span aria-hidden="true">ⓘ</span> These patterns describe the recorded data. They do not establish cause and effect.</p>
+      </section>
+
+      <section class="section-block" id="class-charts" aria-labelledby="charts-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE FULL PICTURE</p><h2 id="charts-title">Class charts</h2></div>
+          <p>Daily readings, participant comparisons, and class summaries.</p>
+        </div>
+        <div class="chart-grid">
+          <article class="panel chart-card">
+            <div class="chart-card-heading"><div><p class="eyebrow">YOUR SHEET</p><h3>Daily steps</h3></div><span class="metric-icon metric-icon--blue" aria-hidden="true">↗</span></div>
+            <p class="chart-description">Recorded step counts by date.</p>
+            <div class="standard-chart"><canvas id="steps" aria-label="Daily steps" role="img"></canvas></div>
+          </article>
+          <article class="panel chart-card">
+            <div class="chart-card-heading"><div><p class="eyebrow">YOUR SHEET</p><h3>Daily screen time</h3></div><span class="metric-icon metric-icon--violet" aria-hidden="true">◷</span></div>
+            <p class="chart-description">Total screen minutes by date.</p>
+            <div class="standard-chart"><canvas id="minutes" aria-label="Daily screen time" role="img"></canvas></div>
+          </article>
+          <article class="panel chart-card chart-card--wide">
+            <div class="chart-card-heading"><div><p class="eyebrow">COMPARE</p><h3>Steps by participant</h3></div><span class="metric-icon metric-icon--teal" aria-hidden="true">⌁</span></div>
+            <p class="chart-description">One line per participant, aligned by date.</p>
+            <div class="standard-chart"><canvas id="all-steps" aria-label="Steps by participant" role="img"></canvas></div>
+          </article>
+          <article class="panel chart-card chart-card--wide">
+            <div class="chart-card-heading"><div><p class="eyebrow">COMPARE</p><h3>Screen time by participant</h3></div><span class="metric-icon metric-icon--violet" aria-hidden="true">⌁</span></div>
+            <p class="chart-description">Compare each participant’s recorded screen minutes.</p>
+            <div class="standard-chart"><canvas id="all-minutes" aria-label="Screen minutes by participant" role="img"></canvas></div>
+          </article>
+          <article class="panel chart-card">
+            <div class="chart-card-heading"><div><p class="eyebrow">CLASS SUMMARY</p><h3>Total steps per day</h3></div><span class="metric-icon metric-icon--blue" aria-hidden="true">Σ</span></div>
+            <p class="chart-description">Combined steps from participants reporting that day.</p>
+            <div class="standard-chart"><canvas id="total" aria-label="Total class steps by date" role="img"></canvas></div>
+          </article>
+          <article class="panel chart-card">
+            <div class="chart-card-heading"><div><p class="eyebrow">CLASS SUMMARY</p><h3>Mean steps per participant</h3></div><span class="metric-icon metric-icon--teal" aria-hidden="true">x̄</span></div>
+            <p class="chart-description">Average among participants with a numeric entry.</p>
+            <div class="standard-chart"><canvas id="mean" aria-label="Mean steps per participant by date" role="img"></canvas></div>
+          </article>
+        </div>
+      </section>
+
+      <p class="error-message" id="error" role="alert"></p>
+      <footer class="site-footer"><span>CLASS ACTIVITY <span aria-hidden="true">·</span> DATA PROJECT</span><a href="#top">Back to top ↑</a></footer>
+    </main>
     <script type="module" src="./main.js"></script>
   </body>
 </html>

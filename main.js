@@ -1,5 +1,39 @@
 import Chart from 'chart.js/auto';
 
+const chartPalette = ['#6875f5', '#16a895', '#f2a93b', '#e26a91', '#4b9ce2', '#a16be0', '#75ad42', '#e67c48', '#4e9bb0', '#bb6caa', '#8290a8'];
+const charts = [];
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === 'dark';
+  const toggle = document.querySelector('#theme-toggle');
+  toggle.setAttribute('aria-pressed', String(isDark));
+  toggle.querySelector('.theme-label').textContent = isDark ? 'Light mode' : 'Dark mode';
+  toggle.querySelector('.theme-icon').textContent = isDark ? '☼' : '☾';
+  localStorage.setItem('class-activity-theme', theme);
+
+  const styles = getComputedStyle(document.documentElement);
+  const textColor = styles.getPropertyValue('--chart-text').trim();
+  const gridColor = styles.getPropertyValue('--chart-grid').trim();
+  Chart.defaults.color = textColor;
+  Chart.defaults.borderColor = gridColor;
+  for (const chart of charts) {
+    chart.options.color = textColor;
+    for (const scale of Object.values(chart.options.scales ?? {})) {
+      scale.ticks = { ...scale.ticks, color: textColor };
+      scale.title = { ...scale.title, color: textColor };
+      scale.grid = { ...scale.grid, color: gridColor };
+    }
+    chart.update('none');
+  }
+}
+
+const savedTheme = localStorage.getItem('class-activity-theme');
+applyTheme(savedTheme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+document.querySelector('#theme-toggle').addEventListener('click', () => {
+  applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+
 function readings(sheet, metric) {
   const points = sheet[metric] ?? [];
   return points
@@ -11,15 +45,25 @@ function readings(sheet, metric) {
 }
 
 function draw(id, type, unit, datasets, maintainAspectRatio = true) {
-  new Chart(document.getElementById(id), {
+  const chart = new Chart(document.getElementById(id), {
     type,
-    data: { datasets },
+    data: {
+      datasets: datasets.map((dataset, index) => ({
+        ...dataset,
+        borderColor: dataset.borderColor ?? chartPalette[index % chartPalette.length],
+        backgroundColor: dataset.backgroundColor ?? chartPalette[index % chartPalette.length],
+        borderWidth: dataset.borderWidth ?? 2,
+        pointRadius: dataset.pointRadius ?? (type === 'line' ? 3 : undefined),
+        pointHoverRadius: dataset.pointHoverRadius ?? (type === 'line' ? 5 : undefined),
+      })),
+    },
     options: {
       maintainAspectRatio,
       parsing: { xAxisKey: 'date', yAxisKey: 'value' },
       scales: { y: { beginAtZero: true, title: { display: true, text: unit } } },
     },
   });
+  charts.push(chart);
 }
 
 function participantDatasets(sheets, metric) {
@@ -115,11 +159,11 @@ function showAboveMedianDays(sheets) {
     answer.textContent = `${leaders.map(person => person.name).join(' and ')} were above the daily class median on the most days: ${maxAbove} each.`;
   }
 
-  new Chart(document.getElementById('above-median'), {
+  const chart = new Chart(document.getElementById('above-median'), {
     type: 'bar',
     data: {
       labels: results.map(person => person.name),
-      datasets: [{ label: 'Days above daily class median', data: results.map(person => person.above) }],
+      datasets: [{ label: 'Days above daily class median', data: results.map(person => person.above), backgroundColor: '#16a895', borderColor: '#16a895', borderRadius: 5, maxBarThickness: 19 }],
     },
     options: {
       indexAxis: 'y',
@@ -129,6 +173,7 @@ function showAboveMedianDays(sheets) {
       },
     },
   });
+  charts.push(chart);
 }
 
 async function drawCharts() {
