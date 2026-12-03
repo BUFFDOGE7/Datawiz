@@ -10,11 +10,12 @@ function readings(sheet, metric) {
     }));
 }
 
-function draw(id, type, unit, datasets) {
+function draw(id, type, unit, datasets, maintainAspectRatio = true) {
   new Chart(document.getElementById(id), {
     type,
     data: { datasets },
     options: {
+      maintainAspectRatio,
       parsing: { xAxisKey: 'date', yAxisKey: 'value' },
       scales: { y: { beginAtZero: true, title: { display: true, text: unit } } },
     },
@@ -71,7 +72,7 @@ function showWidestStepsGap(sheets) {
       .slice()
       .sort((a, b) => a.date.localeCompare(b.date))
       .map(({ date, gap }) => ({ date, value: gap })),
-  }]);
+  }], false);
   const formattedDate = new Intl.DateTimeFormat('en', {
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
   }).format(new Date(`${result.date}T00:00:00Z`));

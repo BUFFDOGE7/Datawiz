@@ -5,6 +5,16 @@ body {
   font-family: system-ui, sans-serif;
 }
 
-#above-median {
-  height: 32rem;
+.research-chart {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.research-chart--gap {
+  height: 22rem;
+}
+
+.research-chart--participants {
+  height: 30rem;
 }

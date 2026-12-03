@@ -19,12 +19,16 @@
       <p>On which date was the gap between participants’ highest and lowest step counts widest?</p>
       <p id="research-answer" aria-live="polite">Loading the finding…</p>
       <p>Only numeric step counts are included. The number of participants with a recorded count can vary by date; this comparison does not explain why the gap occurred.</p>
-      <canvas id="research-gap" aria-label="Daily gap between the highest and lowest participant step counts" role="img"></canvas>
+      <div class="research-chart research-chart--gap">
+        <canvas id="research-gap" aria-label="Daily gap between the highest and lowest participant step counts" role="img"></canvas>
+      </div>
       <h3>Research question 2</h3>
       <p>How often did each participant record more steps than the class median on days when they reported a count?</p>
       <p id="above-median-answer" aria-live="polite">Loading the finding…</p>
       <p>Each bar counts the dates on which a participant’s steps were above the median for that date. Only numeric step counts are included.</p>
-      <canvas id="above-median" aria-label="Number of days each participant was above the daily class median in steps" role="img"></canvas>
+      <div class="research-chart research-chart--participants">
+        <canvas id="above-median" aria-label="Number of days each participant was above the daily class median in steps" role="img"></canvas>
+      </div>
     </section>
     <a href="/api/data">View full JSON</a>
     <h2>Daily steps</h2>
