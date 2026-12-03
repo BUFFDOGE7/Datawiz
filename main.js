@@ -65,10 +65,69 @@ function showWidestStepsGap(sheets) {
   }
 
   const result = comparisons[0];
+  draw('research-gap', 'bar', 'Gap (steps)', [{
+    label: 'Highest minus lowest reported steps',
+    data: comparisons
+      .slice()
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map(({ date, gap }) => ({ date, value: gap })),
+  }]);
   const formattedDate = new Intl.DateTimeFormat('en', {
     year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
   }).format(new Date(`${result.date}T00:00:00Z`));
   answer.textContent = `The widest gap was on ${formattedDate}: ${result.highest.name} recorded ${result.highest.value.toLocaleString()} steps and ${result.lowest.name} recorded ${result.lowest.value.toLocaleString()}, a difference of ${result.gap.toLocaleString()} steps. ${result.values.length} participants had numeric step counts that day.`;
+}
+
+function showAboveMedianDays(sheets) {
+  const byDate = new Map();
+  const participants = sheets.map(sheet => ({
+    name: sheet.name,
+    readings: readings(sheet, 'steps_count').filter(point => point.value !== null),
+  }));
+
+  for (const participant of participants) {
+    for (const point of participant.readings) {
+      if (!byDate.has(point.date)) byDate.set(point.date, []);
+      byDate.get(point.date).push(point.value);
+    }
+  }
+
+  const medians = new Map();
+  for (const [date, values] of byDate) {
+    const sorted = values.slice().sort((a, b) => a - b);
+    const middle = Math.floor(sorted.length / 2);
+    medians.set(date, sorted.length % 2
+      ? sorted[middle]
+      : (sorted[middle - 1] + sorted[middle]) / 2);
+  }
+
+  const results = participants.map(participant => {
+    const above = participant.readings.filter(point => point.value > medians.get(point.date)).length;
+    return { ...participant, above };
+  });
+  const answer = document.querySelector('#above-median-answer');
+  const maxAbove = Math.max(0, ...results.map(person => person.above));
+  if (!maxAbove) {
+    answer.textContent = 'No participant had a numeric step count above the daily class median.';
+  } else {
+    const leaders = results.filter(person => person.above === maxAbove);
+    answer.textContent = `${leaders.map(person => person.name).join(' and ')} were above the daily class median on the most days: ${maxAbove} each.`;
+  }
+
+  new Chart(document.getElementById('above-median'), {
+    type: 'bar',
+    data: {
+      labels: results.map(person => person.name),
+      datasets: [{ label: 'Days above daily class median', data: results.map(person => person.above) }],
+    },
+    options: {
+      indexAxis: 'y',
+      maintainAspectRatio: false,
+      scales: {
+        x: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Days above median' } },
+      },
+    },
+  });
 }
 
 async function drawCharts() {
@@ -110,6 +169,7 @@ async function drawCharts() {
   draw('total', 'bar', 'Steps', [{ label: 'Class total', data: totals }]);
   draw('mean', 'line', 'Steps', [{ label: 'Mean per participant', data: means }]);
   showWidestStepsGap(sheets);
+  showAboveMedianDays(sheets);
 }
 
 drawCharts().catch(error => {
